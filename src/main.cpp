@@ -7,6 +7,9 @@
 #include <stdexcept>
 #include <string>
 #include "codegen/ir_generator.h" 
+#include "codegen/assembly_generator.h"
+
+
 
 int main(int argc, char** argv) {
     if (argc != 4) {
@@ -84,6 +87,23 @@ int main(int argc, char** argv) {
             IRGenerator irGen(tokens);
             irGen.generate(outFile);
             std::cout << "IR Generation Successful.\n";
+        }
+                else if (mode == "asm") {
+            // For this phase, we read the IR file and output Assembly
+            std::ifstream irInput(inputPath); // inputPath is the IR file!
+            if (!irInput.is_open()) {
+                throw std::runtime_error("Cannot open IR file: " + inputPath);
+            }
+            
+            std::ofstream asmOutput(outputPath);
+            if (!asmOutput.is_open()) {
+                throw std::runtime_error("Cannot open ASM output: " + outputPath);
+            }
+
+            std::cout << "[Phase 4] Code Gen 2 (Optimized)... Check " << outputPath << "\n";
+            AssemblyGenerator asmGen;
+            asmGen.generate(irInput, asmOutput);
+            std::cout << "Assembly Generation Successful.\n";
         }
         else {
             std::cerr << "Unknown mode: " << mode << "\n";
