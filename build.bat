@@ -9,6 +9,7 @@ g++ -std=c++14 -Wall -Wextra -Iinclude ^
     src\parser\table_parser.cpp ^
     src\semantic\semantic_analyzer.cpp ^
     src\codegen\ir_generator.cpp ^
+    src\codegen\assembly_generator.cpp ^
     -o build\compiler.exe
 
 if %ERRORLEVEL% EQU 0 (
