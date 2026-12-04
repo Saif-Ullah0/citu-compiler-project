@@ -9,6 +9,8 @@
 #include "codegen/ir_generator.h" 
 #include "codegen/assembly_generator.h"
 
+#include "codegen/optimizer.h"
+
 
 
 int main(int argc, char** argv) {
@@ -104,6 +106,22 @@ int main(int argc, char** argv) {
             AssemblyGenerator asmGen;
             asmGen.generate(irInput, asmOutput);
             std::cout << "Assembly Generation Successful.\n";
+        }
+                else if (mode == "optimize") {
+            std::ifstream irInput(inputPath);
+            if (!irInput.is_open()) {
+                throw std::runtime_error("Cannot open IR file: " + inputPath);
+            }
+            
+            std::ofstream irOutput(outputPath);
+            if (!irOutput.is_open()) {
+                throw std::runtime_error("Cannot open Optimized IR output: " + outputPath);
+            }
+
+            std::cout << "[Phase 5] Optimizing IR... Check " << outputPath << "\n";
+            Optimizer optimizer;
+            optimizer.optimize(irInput, irOutput);
+            std::cout << "Optimization Successful.\n";
         }
         else {
             std::cerr << "Unknown mode: " << mode << "\n";
